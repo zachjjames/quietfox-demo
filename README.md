@@ -1,63 +1,48 @@
 # QuietFox (demo)
 
-**Someone to talk to before you sleep.** QuietFox pairs adults for calm, anonymous, one-on-one voice calls. It's peer support, not therapy.
+QuietFox is a web app that matches adults for calm, anonymous, one-on-one voice calls. It's peer support, not therapy.
 
-▶️ **[Try the live demo](https://zachjjames.github.io/quietfox-demo/)**
+**[Try the demo](https://zachjjames.github.io/quietfox-demo/)**
 
-> This repository hosts the interactive front-end demo. The full application source (back end, signaling and matchmaking) is private.
+![QuietFox logo: two red foxes in a forest at night](share-image.jpg)
 
-![QuietFox screenshot](share-image.jpg)
+> This repository is a front-end demo that runs in your browser on sample data. It has no server, so accounts, matching, calls, and messages are simulated. The full application is still in development, and its source code is private.
+
+## What to try
+
+- Sign up and verify a phone number. Nothing is sent anywhere, so use made-up details and any 6-digit code.
+- Select **Start talking** to get matched and see the call screen.
+- Rate the call and send a request to stay connected.
+- Send a message containing a phone number or email address to see it blocked.
+- Use the menu button at the bottom right to jump to any screen.
 
 ## Why I built it
 
-I first had the idea in 2020: a lot of people have a rough day and just want someone to talk to before bed, without video, real names or the pressure of a therapy app. In October 2026 I started building it.
+I had the idea in 2020. Many people have a rough day and just want someone to talk to before bed, without video, real names, or the pressure of a therapy app. I started building it in October 2026.
 
-## How it works
+## How the full app works
 
-1. **Join the queue.** A user opens the app and asks to talk. No real name or video needed.
-2. **Matchmaking.** The PHP back end pairs two waiting users and stores the match in MariaDB.
-3. **Signaling.** The two browsers swap connection details through a REST-style signaling API.
-4. **Connect.** WebRTC opens a direct peer-to-peer audio call. STUN/TURN servers handle NAT traversal when users are behind routers or firewalls.
-5. **Encrypted call.** Audio is encrypted end to end with DTLS-SRTP and never stored.
+1. **Queue:** A user asks to talk and joins the queue.
+2. **Matching:** The PHP back end pairs two waiting users and stores the match in MariaDB.
+3. **Signaling:** The two browsers exchange connection details through the server.
+4. **Call:** WebRTC connects the browsers peer to peer, using ICE/STUN for NAT traversal. DTLS-SRTP encrypts the audio.
 
-```
-Browser A ──► PHP API (Apache) ──► MariaDB (queue & matches)
-    │              ▲
-    │   signaling  │
-    ▼              │
-Browser B ◄────────┘
-    ▲
-    └──── WebRTC peer-to-peer audio (DTLS-SRTP) ────► Browser A
-           STUN/TURN for NAT traversal
-```
+It also has session-based logins, messaging, and an admin dashboard for moderation.
 
-## Features
+## Built with
 
-- Anonymous profiles, no real names or video
-- Queue-based matchmaking into real-time voice calls
-- User settings
-- Admin dashboard for moderation
-- Always-visible **"Help now"** crisis resource
-- 18+ only
-
-## Tech stack
-
-| Layer | Technology |
+| Part | Technology |
 | --- | --- |
 | Front end | HTML, CSS, JavaScript |
 | Back end | PHP on Apache |
 | Database | MariaDB |
-| Real-time audio | WebRTC, STUN/TURN, DTLS-SRTP |
-| Hosting (demo) | GitHub Pages |
+| Voice calls | WebRTC, ICE/STUN, DTLS-SRTP |
+| Demo hosting | GitHub Pages |
 
-## Privacy and safety
-
-QuietFox is designed around privacy first: anonymous accounts, no stored audio or video, no real identities, and a crisis resource available on every screen. It's positioned as peer support, not a replacement for professional help.
+I developed QuietFox with AI-assisted development: I wrote the prompts, edited the code, and tested the features with multiple accounts and browsers.
 
 ## Author
 
-**Zachary James** · [GitHub](https://github.com/zachjjames) · [LinkedIn](YOUR-LINKEDIN-URL)
-
-## Copyright
+Zachary James · [GitHub](https://github.com/zachjjames) · [zjames3@umbc.edu](mailto:zjames3@umbc.edu)
 
 © 2026 Zachary James. All rights reserved. See [LICENSE](LICENSE).
